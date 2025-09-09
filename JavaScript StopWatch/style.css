@@ -1,0 +1,114 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  background: url(/6476d7ca-8b19-4222-a36c-fc1c388a82b0.png) no-repeat center center / cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* Animated Glow Effect */
+@keyframes glowPulse {
+  0% { text-shadow: 0 0 10px #00ffe7, 0 0 20px #00ffe7, 0 0 40px #00bfff; }
+  50% { text-shadow: 0 0 20px #00ffe7, 0 0 40px #00e6ff, 0 0 80px #00bfff; }
+  100% { text-shadow: 0 0 10px #00ffe7, 0 0 20px #00ffe7, 0 0 40px #00bfff; }
+}
+
+/* Container */
+.container {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 60px 70px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Timer */
+#timer {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 35px;
+  padding: 20px 35px;
+  border: 2px solid rgba(0, 255, 255, 0.4);
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.7),
+              inset 0 0 15px rgba(0, 255, 255, 0.3);
+  color: #00ffe7;
+  animation: glowPulse 2s infinite;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+}
+
+.buttons div {
+  background: rgba(0, 0, 0, 0.6);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0px 6px 20px rgba(0, 255, 255, 0.4);
+  border: 2px solid rgba(0, 255, 255, 0.3);
+  transition: all 0.3s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.buttons div::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(#00ffe7, #00bfff, #00ffe7);
+  top: -65%;
+  left: -65%;
+  transform: rotate(0deg);
+  animation: spin 4s linear infinite;
+  opacity: 0.2;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+.buttons div:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 25px #00ffe7, 0 0 50px #00bfff;
+}
+
+.buttons i {
+  font-size: 1.6rem;
+  color: #00ffe7;
+  z-index: 2;
+  transition: color 0.3s;
+}
+
+.buttons div:hover i {
+  color: #fff;
+}
+
+/* Fade in container */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
